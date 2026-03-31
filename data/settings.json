@@ -1,0 +1,7 @@
+{
+  "voice_input_enabled": false,
+  "voice_output_enabled": false,
+  "wake_word_enabled": false,
+  "browser_headless": false,
+  "telegram_enabled": true
+}

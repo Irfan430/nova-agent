@@ -1,0 +1,12 @@
+দুটো screenshot দেখো — before এবং after।
+
+আমি expect করেছিলাম: "{expected}"
+
+JSON-এ বলো (শুধু JSON):
+{
+  "success": true/false,
+  "what_changed": "কী পরিবর্তন হয়েছে",
+  "expected_met": true/false,
+  "error_detected": "কোনো error থাকলে, না থাকলে null",
+  "next_suggestion": "fail হলে পরের step কী হওয়া উচিত"
+}

@@ -1,0 +1,8 @@
+Browser tool ব্যবহারের নিয়ম:
+
+1. navigate() করার পরে wait_for_network_idle() call করো
+2. click() করার আগে element visible আছে কিনা দেখো
+3. Reverse engineering-এর জন্য: navigate → trigger action → get_api_endpoints()
+4. Login form-এ: type_in() দিয়ে fill করো, তারপর press_key('Enter') বা click(submit)
+5. Dynamic content-এর জন্য wait_for_element() use করো
+6. CDP intercept করতে হলে navigate() এর আগে intercept_requests() set করো

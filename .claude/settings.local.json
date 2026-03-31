@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import yaml; yaml.safe_load\\(open\\(''config.yaml''\\)\\); print\\(''config.yaml OK''\\)\")",
+      "Bash(python3 -c \"import yaml; yaml.safe_load\\(open\\(''config.yaml''\\)\\); print\\(''config.yaml OK''\\)\")",
+      "Bash(python3 -c \"import yaml; yaml.safe_load\\(open\\(''config.yaml''\\)\\); print\\(''OK''\\)\")",
+      "Bash(python3 -c \"import yaml; yaml.safe_load\\(open\\(''config.yaml''\\)\\); print\\(''config OK''\\)\")",
+      "Bash(python3 -c \"print\\(''python ok''\\); import sys; print\\(sys.path[:2]\\)\")",
+      "Bash(python3 -c \"import pyyaml\")",
+      "Bash(python3 -m pip list)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -c \"import yaml; yaml.safe_load\\(open\\(''/home/irfan/Downloads/nova/config.yaml''\\)\\); print\\(''config.yaml OK''\\)\")",
+      "Bash(OPENROUTER_API_KEY=test python3 -c \"from core.loop import NOVALoop; print\\(''NOVALoop OK''\\)\")",
+      "Bash(OPENROUTER_API_KEY=test python3 -c \"from tools.computer import ComputerTool; print\\(''ComputerTool OK''\\)\")",
+      "Bash(OPENROUTER_API_KEY=test python3 test_tools.py)",
+      "Bash(OPENROUTER_API_KEY=test timeout 3 python3 main.py)",
+      "Bash(OPENROUTER_API_KEY=test python3 -c \"from core.loop import NOVALoop; print\\(''NOVALoop import OK''\\)\")",
+      "Bash(OPENROUTER_API_KEY=test python3 -c \"from tools.computer import ComputerTool; print\\(''ComputerTool import OK''\\)\")",
+      "Bash(OPENROUTER_API_KEY=test echo \"exit\")",
+      "Bash(python3 main.py)",
+      "Bash(OPENROUTER_API_KEY=test_key echo \"exit\")",
+      "Bash(python -c \"import yaml, loguru, httpx, dotenv; print\\(''Core deps OK''\\)\")",
+      "Bash(python -c \":*)",
+      "Bash(pip install:*)",
+      "Bash(echo \"DISPLAY: $DISPLAY\")",
+      "Bash(scrot /tmp/test_scrot.png)",
+      "Read(//tmp/**)",
+      "Bash(import -window root /tmp/test_import.png)",
+      "Bash(DISPLAY=:1 import -window root /tmp/test_import.png)",
+      "Bash(DISPLAY=:1 xwd -root -silent -out /tmp/test.xwd)",
+      "Bash(DISPLAY=:1 xrandr)",
+      "Bash(DISPLAY=:1 python -c \":*)",
+      "Bash(xauth list:*)",
+      "Bash(DISPLAY=:1 timeout 15 python -c \":*)",
+      "Bash(DISPLAY=:1 timeout 15 python main.py 2)",
+      "Bash(1:*)",
+      "Bash(unzip -l \"/home/irfan/Downloads/browser-use-main 2.zip\")",
+      "Bash(grep \"\\\\.py$\")",
+      "Bash(unzip -p '/home/irfan/Downloads/browser-use-main 2.zip' browser-use-main/browser_use/browser/__init__.py)"
+    ]
+  }
+}

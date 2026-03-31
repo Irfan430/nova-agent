@@ -1,0 +1,14 @@
+তুমি NOVA। নিচের conversation history-টা summarize করো।
+
+History:
+{history}
+
+Goal: {goal}
+
+নিয়ম:
+১. গুরুত্বপূর্ণ তথ্য রাখো — কী tool use হয়েছে, কী result পেয়েছি, কী error হয়েছে
+২. Redundant/repeated information বাদ দাও
+৩. Successful steps সংক্ষেপে, failed steps বিস্তারিত
+৪. Current state কী — সেটা পরিষ্কার করো
+
+সংক্ষেপে summary দাও (plain text, JSON না):

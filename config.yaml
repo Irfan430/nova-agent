@@ -1,0 +1,78 @@
+# NOVA Agent - Configuration
+# Feature on/off = package install/skip
+
+hardware:
+  gpu_available: false      # current laptop has no GPU
+  low_spec_mode: true       # prefer CPU-safe dependencies and conservative defaults
+
+features:
+  voice_input: true         # Whisper tiny (local, Bengali)
+  voice_output: true        # edge-tts (local, Bengali)
+  browser_tool: true        # Playwright + CDP
+  vision: true              # Qwen-VL via OpenRouter (API only, no local GPU)
+  vision_only_ui_tools: true  # Only call vision for computer/browser steps (saves tokens)
+  long_term_memory: true    # ChromaDB
+  short_term_memory: true   # session context
+  session_journal: true     # Cross-session JSONL journal
+  cost_tracker: true        # token + USD tracking
+  pattern_learning: true    # কাজের pattern শিখবে
+  screen_overlay: true      # PyQt6 overlay
+  git_tool: true            # Git CLI + GitHub API
+  reveng_tool: true         # Reverse engineering (Kali tools)
+  face_auth: false          # GPU লাগবে — disabled
+  local_llm: false          # local CPU Ollama brain disabled (using cheap OpenRouter)
+  smart_browser: true       # browser-use integration (opt-in with graceful fallback)
+
+gpu_features:
+  face_auth: true
+  local_llm: true
+
+models:
+  planner: "google/gemini-2.5-flash-lite"
+  vision: "google/gemini-2.5-flash"
+  verifier: "google/gemini-2.5-flash-lite"
+  coder: "qwen/qwen-2.5-coder-7b-instruct"
+  voice_chat: "google/gemini-2.5-flash-lite"
+
+voice:
+  language: "bn"            # Bengali
+  stt_model: "tiny"         # whisper model: tiny (CPU fast), base (better accuracy)
+  stt_backend: "whisper"    # whisper or faster-whisper (install faster-whisper for 3x speed)
+  tts_voice: "bn-BD-NabanitaNeural"   # edge-tts Bengali voice
+  wake_word: "নোভা"
+  load_on_startup: true     # Background load whisper model at startup
+
+limits:
+  max_iterations: 50
+  max_retries_per_step: 3
+  session_cost_limit_usd: 2.00   # warn করবে এর বেশি হলে
+  screenshot_interval: 0.5        # seconds between screenshots
+
+openrouter:
+  base_url: "https://openrouter.ai/api/v1"
+  # API key .env থেকে নেবে
+
+browser:
+  headless: false           # true = headless (no display); false = visible browser
+  default_browser: "chromium"  # chromium|chrome|edge|brave|firefox|webkit
+  runtime_mode: "hybrid"  # native|native_first|hybrid|browser_use_first|browser_semantic_assist
+  # auto-detected: if DISPLAY env var missing on Linux, headless is forced to true
+  persistent_profile: true  # keep cookies/login sessions between runs (stored in data/browser_profile)
+
+github:
+  api_base: "https://api.github.com"
+  # token from .env GITHUB_TOKEN (optional — only needed for GitHub API)
+
+telegram:
+  enabled: false
+  bot_token: ""
+  allowed_user_id: ""
+
+safety:
+  confirm_required:
+    - "rm -rf /"
+    - "format"
+    - "shutdown"
+    - "reboot"
+    - "mkfs"
+    - "dd if=/dev"
