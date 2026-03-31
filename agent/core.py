@@ -7,6 +7,7 @@ from typing import Any, Callable, Optional
 import yaml
 
 from agent.executor import Executor
+from tools.claw_commands import ClawCommandsTool
 from agent.memory_manager import MemoryManager
 from agent.planner import Planner
 from agent.task_manager import TaskManager
